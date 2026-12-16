@@ -83,4 +83,17 @@ PASS production Notion ZIP: replay detected existing destination and retained or
 
 - [Linux x86_64 成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319/artifacts/16949945860): 成功。単体配信と、日本語・英語の release ブラウザテストを含む。
 - [Linux arm64 成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319/artifacts/16949030984): 成功。単体配信の検証を含む。
-- macOS arm64: GitHub Actions のジョブは開始前にキャンセル済み。日本語版ワークフローの対象から削除したため、今後は実行しない。実機ビルドは未実施。
+- macOS arm64: GitHub Actions のジョブは開始前にキャンセル済み。日本語版ワークフローの対象から削除したため、今後は実行しない。実機ビルドの結果は下記。
+
+## macOS arm64 実機
+
+Apple Silicon の MacBook Air（macOS 27.2.1）で、日本語版 `0f5f004e` をビルドし、配布物を確認した。開発者署名・公証は行っていない。
+
+```text
+Finished release profile [optimized] target(s) in 6m 19s
+Built: target/release/silverbullet
+Mach-O 64-bit executable arm64
+PASS 74 JavaScript files match the isolated release binary
+```
+
+指定の Node.js 24.13.0 で型チェックは終了コード 0、日本語ウィジェットの単体テストは `10 passed`。Mac に既に入っていた Node.js 26.13.1 ではテスト環境の localStorage 初期化で 10 件失敗したため、テストは指定版を一時領域に置いて再実行した。既存の英語版 release E2E は `2 passed (5.4s)`。日本語 E2E は当初 `1 failed / 2 passed`。エディタのテストが文末へ移動するキーを Mac で `Command+↓` にするだけの修正（[`e38dd26`](https://github.com/Keitinn/silverbullet/commit/e38dd26b47c153d99724081eb30182bc8e2a9c6a)、製品コード変更なし）を取得して実機で再実行し、`3 passed (10.6s)`。型チェックも終了コード 0。

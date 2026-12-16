@@ -85,9 +85,8 @@ make test-e2e-release
 | --- | --- | --- |
 | Linux x86_64 | ubuntu-24.04 | `silverbullet-ja-linux-x86_64` |
 | Linux arm64 | ubuntu-24.04-arm | `silverbullet-ja-linux-arm64` |
-| macOS arm64 | macos-15 | `silverbullet-ja-macos-arm64` |
 
-各ランナーでネイティブビルドし、`client_bundle` を元の場所から退避して単体配信を検証します。Linux x86_64 では追加で日本語 UI と上流の release 版のブラウザテストを実行します。Linux は GNU/glibc 環境向けで、完全静的リンクではありません。macOS は開発者署名・公証を行いません。
+各ランナーでネイティブビルドし、`client_bundle` を元の場所から退避して単体配信を検証します。Linux x86_64 では追加で日本語 UI と上流の release 版のブラウザテストを実行します。Linux は GNU/glibc 環境向けで、完全静的リンクではありません。macOS arm64 は GitHub Actions では実行しません。必要な場合は Apple Silicon Mac で上記のローカルビルド手順を実行してください。ローカルビルドでは開発者署名・公証を行いません。
 
 対象の Actions 実行の **Artifacts** から該当する成果物を取得して展開します。保存期間は 14 日です。以下は Linux x86_64 の例です。チェックサムに問題がなければ、新しいディレクトリで展開してください。
 

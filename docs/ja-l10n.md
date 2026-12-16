@@ -119,3 +119,15 @@ git diff main...HEAD -- LICENSE.md Makefile client/boot.ts client/dashboard/
 `main` の fast-forward ができなければ強制更新せず、独自コミットが混ざっていないか調べます。起動箇所の競合は上流の処理を優先し、初期化 import だけを再適用します。[ビルドの入口](../build/build_client.ts) が変わっていないか確認し、上記のビルド・検証と辞書の見直しを行います。DOM 構造だけが変わった場合、Git が競合しなくても翻訳が外れるためです。
 
 テスト結果と差分を確認後、フォークにだけ `git push origin main` と `git push origin ja` を実行します。上流への push やプルリクエストは不要です。
+
+## 画面例
+
+Linux x86_64 の単一バイナリを一時ディレクトリから起動し、Chromium で撮影しました。データはすべて架空です。スペース名の `Save` とユーザー名・ページ名の `Users` は、UI と同じ英単語が利用者データとして使われたときも翻訳されない例です。
+
+| 初回セットアップ | ログイン |
+| --- | --- |
+| ![初回セットアップの管理者アカウント入力画面](ja-l10n-images/setup.png) | ![中央ログインのユーザー名・パスワード欄](ja-l10n-images/login.png) |
+| **スペース一覧** | **アクセス権の設定** |
+| ![日本語の管理画面と原文のスペース名 Save](ja-l10n-images/spaces.png) | ![日本語の権限見出しと原文のユーザー名 Users](ja-l10n-images/permissions.png) |
+| **エディタのページ複製ダイアログ** | **英語名でのコマンド検索** |
+| ![キャンセルボタンと原文の入力値・コード・パス](ja-l10n-images/editor.png) | ![Navigate: Page Picker の検索結果](ja-l10n-images/palette.png) |

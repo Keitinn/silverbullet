@@ -1,3 +1,4 @@
+import "./i18n/editor.ts";
 import {
   notAuthenticatedError,
   offlineError,

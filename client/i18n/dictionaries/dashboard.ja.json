@@ -1,0 +1,688 @@
+[
+  {
+    "selector": "#root .sb-management-nav > a.sb-management-nav-item, #root .sb-management-heading > h1",
+    "field": "text",
+    "messages": {
+      "Spaces": "スペース",
+      "Users": "ユーザー",
+      "Profile": "プロフィール",
+      "Settings": "設定",
+      "Status": "ステータス"
+    }
+  },
+  {
+    "selector": "#root .sb-management-nav",
+    "field": "aria-label",
+    "messages": {
+      "Sections": "メニュー"
+    }
+  },
+  {
+    "selector": "#root .sb-management-header > button.sb-dashboard-profile",
+    "field": "aria-label",
+    "messages": {
+      "Profile menu": "プロフィールメニュー"
+    }
+  },
+  {
+    "selector": "body:has(#root .sb-dashboard-profile[aria-expanded=true]) > .sb-anchored-menu > button",
+    "field": "text",
+    "messages": {
+      "Edit profile": "プロフィールを編集",
+      "Dashboard": "管理画面",
+      "Sign out": "ログアウト",
+      "Sign in": "ログイン"
+    }
+  },
+  {
+    "selector": "#root .sb-management-heading > a.sb-button, #root .sb-management-main > div > .row > a.sb-button, #root .sb-management-main > div > h1, #root .sb-management-main > form > h1",
+    "field": "text",
+    "messages": {
+      "New space": "新しいスペース",
+      "Create user": "ユーザーを作成",
+      "Cancel": "キャンセル",
+      "Connect Git sync": "Git同期に接続",
+      "User not found": "ユーザーが見つかりません",
+      "Space not found": "スペースが見つかりません"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > .sb-management-status > a, #root .sb-management-main > div > p > a, #root .sb-management-main > p > a",
+    "field": "text",
+    "messages": {
+      "Return to spaces": "スペース一覧に戻る",
+      "Return to users": "ユーザー一覧に戻る"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > h1",
+    "field": "text",
+    "messages": {
+      "Not found": "ページが見つかりません",
+      "User not found": "ユーザーが見つかりません"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > div > p, #root .sb-management-main > p",
+    "field": "text",
+    "messages": {
+      "No users yet.": "ユーザーはまだいません。",
+      "No spaces yet — create your first space.": "スペースはまだありません。最初のスペースを作成してください。",
+      "No spaces in your list yet.": "一覧に表示するスペースがありません。",
+      "No matching spaces.": "一致するスペースがありません。",
+      "This page does not exist.": "このページは存在しません。"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main .sb-management-server-settings > .sb-section-nav .sb-tab, #root .sb-settings-layout > .sb-section-nav .sb-tab, #root .sb-settings-layout > .sb-section-nav .sb-section-select option[value]",
+    "field": "text",
+    "messages": {
+      "Server": "サーバー",
+      "Authentication": "認証",
+      "Search": "検索",
+      "Advanced": "詳細設定",
+      "APIs": "API",
+      "General": "一般",
+      "Access": "アクセス権",
+      "Revisions": "変更履歴",
+      "Profile": "プロフィール",
+      "Account & access": "アカウントとアクセス権",
+      "Security": "セキュリティ",
+      "API tokens": "APIトークン",
+      "Runtimes": "ランタイム",
+      "Connected apps": "接続済みアプリ",
+      "Sync": "同期"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-layout > .sb-section-nav .sb-tabs",
+    "field": "aria-label",
+    "messages": {
+      "Space settings": "スペース設定",
+      "User settings": "ユーザー設定",
+      "Status": "ステータス",
+      "Settings": "設定"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-layout > .sb-section-nav .sb-section-nav-mobile > label",
+    "field": "text",
+    "messages": {
+      "Settings section": "設定項目"
+    }
+  },
+  {
+    "selector": "#root .sb-space-settings:has(> .sb-management-server-settings) > .sb-settings-heading > div > h1",
+    "field": "text",
+    "messages": {
+      "Status": "ステータス",
+      "Settings": "設定"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-heading > a.sb-button[target=_blank]",
+    "field": "text",
+    "messages": {
+      "Open space ↗": "スペースを開く ↗"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > div > .sb-user-table thead th",
+    "field": "text",
+    "messages": {
+      "Name": "名前",
+      "Role": "権限",
+      "Last login": "最終ログイン"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > div > .sb-user-table tbody > tr > td:nth-child(2)",
+    "field": "text",
+    "messages": {
+      "admin": "管理者",
+      "user": "一般ユーザー"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > div > .sb-user-table tbody > tr > td:nth-child(3)",
+    "field": "text",
+    "messages": {
+      "No login recorded": "ログイン履歴なし"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > div > .sb-user-table tbody .sb-badge, #root .sb-badge-group > .sb-badge",
+    "field": "text",
+    "messages": {
+      "you": "自分",
+      "disabled": "無効"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main label[for^='new-user-'], #root .sb-management-main label[for^='user-detail-'], #root .sb-management-main label[for=profile-full-name], #root .sb-management-main label[for=profile-email]",
+    "field": "text",
+    "messages": {
+      "Login method": "ログイン方法",
+      "Username": "ユーザー名",
+      "Password": "パスワード",
+      "Email": "メールアドレス",
+      "Full name": "氏名"
+    }
+  },
+  {
+    "selector": "#root #new-user-login-method > option[value=local]",
+    "field": "text",
+    "messages": {
+      "Local": "ローカル"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > form > label:not([for])",
+    "field": "text",
+    "messages": {
+      "Admin": "管理者"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main > form > p.sb-help-text",
+    "field": "text",
+    "messages": {
+      "Enable an SSO provider to add SSO users.": "SSOユーザーを追加するには、SSOプロバイダーを有効にしてください。",
+      "The provider must return this verified email address on first sign-in.": "初回ログイン時にプロバイダーから確認済みのこのメールアドレスが返される必要があります。",
+      "Used to attribute changes in revision history.": "変更履歴の編集者の記録に使用します。",
+      "Used for revision history and collaboration features.": "変更履歴と共同作業に使用します。"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > section > h2, #root .sb-management-main > section > h2",
+    "field": "text",
+    "messages": {
+      "Role": "権限",
+      "Account": "アカウント",
+      "Sessions": "セッション",
+      "Password": "パスワード",
+      "Connected apps": "接続済みアプリ"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > section > label:not([for])",
+    "field": "text",
+    "messages": {
+      "Disabled": "無効",
+      "Administrator": "管理者"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > section > details > summary, #root .sb-settings-fields > section > details dt",
+    "field": "text",
+    "messages": {
+      "External identity": "外部ID",
+      "Issuer": "発行元",
+      "Subject": "サブジェクト"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > section > .row > button, #root .sb-settings-fields > section > button, #root .sb-settings-fields > section > form > .row > button, #root .sb-token-list button, #root .sb-danger-zone > button.sb-button-danger",
+    "field": "text",
+    "messages": {
+      "Save": "保存",
+      "Set password": "パスワードを設定",
+      "Revoke": "取り消す",
+      "Create token": "トークンを作成",
+      "Sign out everywhere": "すべての端末からログアウト",
+      "Delete user": "ユーザーを削除",
+      "Remove space": "スペースを削除"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > section > .row > input",
+    "field": "placeholder",
+    "messages": {
+      "New password": "新しいパスワード",
+      "Token name": "トークン名"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > section > .row > input",
+    "field": "aria-label",
+    "messages": {
+      "New password": "新しいパスワード",
+      "Token name": "トークン名"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main form > .row > button[type=submit], #root .sb-management-main form > .row > a.sb-button",
+    "field": "text",
+    "messages": {
+      "Create user": "ユーザーを作成",
+      "Cancel": "キャンセル",
+      "Save": "保存",
+      "Create": "作成",
+      "Save changes": "変更を保存",
+      "Saving…": "保存中…"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > div > label",
+    "field": "text",
+    "messages": {
+      "Name": "名前",
+      "Folder": "フォルダー",
+      "Index page": "インデックスページ",
+      "Description": "説明",
+      "Freeze this space": "このスペースを読み取り専用にする",
+      "Mode": "モード",
+      "Commit frequency": "コミット頻度",
+      "Enable shell commands": "シェルコマンドを有効にする",
+      "Allowed commands": "許可するコマンド"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > div > label > .sb-help-text",
+    "field": "text",
+    "messages": {
+      "Nobody can write, including admins.": "管理者を含め、誰も書き込めなくなります。",
+      "Space-separated. Leave empty to allow every command.": "スペースで区切ります。空欄にするとすべてのコマンドを許可します。"
+    }
+  },
+  {
+    "selector": "#root .sb-settings-fields > div > h3, #root form > .sb-danger-zone > h3",
+    "field": "text",
+    "messages": {
+      "Revisions": "変更履歴",
+      "Shell commands": "シェルコマンド",
+      "Remove space": "スペースを削除"
+    }
+  },
+  {
+    "selector": "#root #space-commit-frequency > option:is([value='0'], [value='1'], [value='2'])",
+    "field": "text",
+    "messages": {
+      "Responsive — about 30 seconds": "短め（約30秒）",
+      "Balanced — about 2 minutes": "標準（約2分）",
+      "Relaxed — about 5 minutes": "長め（約5分）"
+    }
+  },
+  {
+    "selector": "#root .sb-danger-zone > p.sb-help-text, #root .sb-danger-zone .sb-checkbox-field-line > label, #root .sb-danger-zone .sb-checkbox-field > .sb-help-text",
+    "field": "text",
+    "messages": {
+      "Remove this space from the server. Its files stay on disk unless you also delete them.": "サーバーからスペースを削除します。ファイルの削除を選択しない限り、ディスク上のファイルは残ります。",
+      "Also delete all my files": "すべてのファイルも削除する",
+      "Permanently deletes the space's folder and everything in it. This cannot be undone.": "スペースのフォルダーとすべての内容を完全に削除します。元には戻せません。"
+    }
+  },
+  {
+    "selector": "#root .sb-access-table > legend",
+    "field": "text",
+    "messages": {
+      "Who has access": "アクセス権の設定"
+    }
+  },
+  {
+    "selector": "#root .sb-access-public > .sb-access-who",
+    "field": "text",
+    "messages": {
+      "Public (not signed in)": "一般公開（未ログイン）"
+    }
+  },
+  {
+    "selector": "#root .sb-access-public select > option:is([value=none], [value=read], [value=write])",
+    "field": "text",
+    "messages": {
+      "No access": "アクセス不可",
+      "Read": "読み取り",
+      "Read & write": "読み書き"
+    }
+  },
+  {
+    "selector": "#root .sb-access-table > p, #root .sb-access-public + .sb-alert",
+    "field": "text",
+    "messages": {
+      "Note: write members can also author scripts (Space Lua, install libraries and plugs) that run for anyone who opens this space.": "注意：書き込み権限のあるメンバーは、スペースを開いた全員の環境で動くスクリプトを作成したり、ライブラリやプラグを導入したりできます。",
+      "Anyone can read this space without signing in. Page history and revisions stay members-only.": "ログインせずに誰でも閲覧できます。ページ履歴と変更履歴はメンバー限定です。",
+      "Anyone on the internet can read AND EDIT this space without signing in. Only use for auth-proxy or VPN deployments.": "インターネット上の誰でもログインせずに閲覧・編集できます。認証プロキシまたはVPNの内側でのみ使用してください。",
+      "No other users yet — create some under Users.": "他のユーザーはまだいません。「ユーザー」で追加してください。",
+      "Turned off in Settings → APIs.": "「設定」→「API」で無効になっています。",
+      "Write access is suspended while this space is frozen. Checked permissions are kept for when it is unfrozen.": "読み取り専用の間は書き込めません。チェックした権限は解除後に復元されます。"
+    }
+  },
+  {
+    "selector": "#root .sb-access-grid thead th[scope=col]",
+    "field": "text",
+    "messages": {
+      "User": "ユーザー",
+      "Read": "読み取り",
+      "Write": "書き込み",
+      "Runtime API": "ランタイムAPI",
+      "Listed": "一覧に表示"
+    }
+  },
+  {
+    "selector": "#root .sb-access-grid thead th[scope=col]",
+    "field": "title",
+    "messages": {
+      "Show the space in this grantee's space list": "このユーザーのスペース一覧に表示する"
+    }
+  },
+  {
+    "selector": "#root .sb-access-grid",
+    "field": "aria-label",
+    "messages": {
+      "User permissions": "ユーザーの権限"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main .sb-alert-info > span[role=status]",
+    "field": "text",
+    "messages": {
+      "Saved.": "保存しました。",
+      "Space settings saved.": "スペース設定を保存しました。",
+      "Space created.": "スペースを作成しました。",
+      "Server settings saved.": "サーバー設定を保存しました。",
+      "Profile saved.": "プロフィールを保存しました。",
+      "Account role updated.": "アカウントの権限を更新しました。",
+      "Access updated.": "アクセス権を更新しました。",
+      "SSO disabled.": "SSOを無効にしました。",
+      "SSO enabled.": "SSOを有効にしました。"
+    }
+  },
+  {
+    "selector": "#root label[for=space-hostname], #root label[for=space-new-hostname], #root label[for=space-binding-path], #root #space-hostname > option[value=new]",
+    "field": "text",
+    "messages": {
+      "Hostname": "ホスト名",
+      "New hostname": "新しいホスト名",
+      "Path": "パス"
+    }
+  },
+  {
+    "selector": "#root #space-new-hostname",
+    "field": "placeholder",
+    "messages": {
+      "notes.example.com or notes.home:3000": "notes.example.com または notes.home:3000"
+    }
+  },
+  {
+    "selector": "#root span.sb-dashboard-error[role=status], #root span.sb-dashboard-ok[role=status], #root span.sb-dashboard-warn[role=status]",
+    "field": "text",
+    "messages": {
+      "Use an ASCII DNS name or canonical IPv4 address, optionally followed by a port from 1 to 65535.": "ASCIIのDNS名または標準形式のIPv4アドレスを入力してください。ポート番号（1〜65535）も指定できます。",
+      "Checking hostname…": "ホスト名を確認中…",
+      "✓ hostname reaches this server": "✓ このサーバーに接続できました",
+      "hostname reaches a different server": "別のサーバーに接続されています",
+      "could not verify: hostname does not reach this server from your browser (DNS or proxy not set up yet?)": "ブラウザからこのサーバーに接続できません。DNSやプロキシの設定を確認してください。"
+    }
+  },
+  {
+    "selector": "#root :is(#setup-revisions, #space-revisions) > option:is([value=disabled], [value=managed], [value=unmanaged])",
+    "field": "text",
+    "messages": {
+      "Disabled: revision support switched off": "無効：変更履歴を使用しない",
+      "Managed: SilverBullet periodically commits automatically": "自動管理：SilverBulletが定期的に変更をコミット",
+      "Unmanaged: show revisions only, no auto commit": "手動管理：履歴の表示のみ、自動コミットなし"
+    }
+  },
+  {
+    "selector": "#root .sb-starter-choice > p, #root .sb-starter-choice > p > a, #root .sb-starter-choice label[for=space-git-url], #root .sb-starter-choice > fieldset > legend, #root .sb-starter-choice > fieldset > label",
+    "field": "text",
+    "messages": {
+      "Starting from:": "開始方法：",
+      "Change": "変更",
+      "Git repository URL": "GitリポジトリのURL",
+      "How to use it": "利用方法",
+      "Use as a starting point — copy the files once (public repositories only)": "初期データとしてファイルを一度だけコピー（公開リポジトリのみ）",
+      "Keep in sync — this space syncs with the repo from now on": "今後もこのスペースをリポジトリと同期する"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main .sb-settings-fields > div > .sb-checkbox-field > .sb-checkbox-field-line > label, #root .sb-settings-fields > div > h3, #root .sb-space-search > .row > button",
+    "field": "text",
+    "messages": {
+      "Semantic search": "意味検索",
+      "Search indexes": "検索インデックス",
+      "Rebuild search index": "検索インデックスを再構築"
+    }
+  },
+  {
+    "selector": "#root .sb-space-search > p.sb-help-text, #root .sb-settings-fields > div > .sb-checkbox-field > .sb-help-text",
+    "field": "text",
+    "messages": {
+      "Choose a search model in Settings → Search to turn on semantic search.": "意味検索を有効にするには、「設定」→「検索」で検索モデルを選択してください。",
+      "Search isn't available for this space.": "このスペースでは検索を利用できません。"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main .sb-search-model .sb-field > label, #root .sb-search-model-stored-title, #root .sb-search-model-stored-row > button, #root .sb-search-model-download > button",
+    "field": "text",
+    "messages": {
+      "Search model": "検索モデル",
+      "Stored models": "保存済みのモデル",
+      "Remove": "削除",
+      "Cancel download": "ダウンロードを中止"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main .sb-search-spaces thead th",
+    "field": "text",
+    "messages": {
+      "Space": "スペース",
+      "Pages": "ページ数",
+      "Size": "サイズ",
+      "Text": "テキスト",
+      "Semantic": "意味検索"
+    }
+  },
+  {
+    "selector": "#root .sb-management-main .sb-grant-editor > fieldset > legend, #root .sb-grant-editor-space option[value=write], #root .sb-grant-editor-space option[value=read], #root .sb-grant-editor > fieldset > .sb-checkbox-field > .sb-checkbox-field-line > label, #root .sb-grant-editor > fieldset > .sb-field > label",
+    "field": "text",
+    "messages": {
+      "Spaces it can use": "アクセスできるスペース",
+      "How changes are shown": "変更の表示方法",
+      "Read and write": "読み書き",
+      "Read only": "読み取り専用",
+      "Mark changes made by this app": "このアプリによる変更を区別して表示",
+      "Shown as": "表示名"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content :is(label[for=server-name], label[for=server-primary-url], label[for=runtime-idle-timeout], label[for=allow-host])",
+    "field": "text",
+    "messages": {
+      "Server name": "サーバー名",
+      "Server address": "サーバーのアドレス",
+      "Stop idle runtimes after (minutes)": "未使用のランタイムを停止するまでの時間（分）",
+      "Add a host": "ホストを追加"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content #server-primary-url-hint",
+    "field": "text",
+    "messages": {
+      "Where people reach this server for management and sign-in.": "管理画面やログインに使用するサーバーのアドレスです。"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content > div > form > h2, #root .sb-management-server-settings > .sb-settings-content > h2",
+    "field": "text",
+    "messages": {
+      "Allowed internal hosts": "許可した内部ホスト",
+      "Runtime API": "ランタイムAPI",
+      "Single sign-on": "シングルサインオン"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content form:has(#runtime-idle-timeout) > .sb-checkbox-field > .sb-checkbox-field-line > label",
+    "field": "text",
+    "messages": {
+      "Enable runtime API": "ランタイムAPIを有効にする",
+      "Enable MCP": "MCPを有効にする"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content > div > form > button[type=submit]",
+    "field": "text",
+    "messages": {
+      "Save": "保存",
+      "Add": "追加"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content form:has(#allow-host) > .sb-user-table thead th, #root .sb-management-server-settings > .sb-settings-content form:has(#allow-host) > .sb-user-table tbody button",
+    "field": "text",
+    "messages": {
+      "Host": "ホスト",
+      "Actions": "操作",
+      "Remove": "削除"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content > div > p > b, #root .sb-management-server-settings > .sb-settings-content > div > p, #root .sb-management-server-settings > .sb-settings-content > div > div > p, #root .sb-management-server-settings > .sb-settings-content > .sb-alert-info",
+    "field": "text",
+    "messages": {
+      "SSO is enabled.": "SSOは有効です。",
+      "SSO is disabled.": "SSOは無効です。",
+      "Local accounts can always sign in with a username and password.": "ローカルアカウントはいつでもユーザー名とパスワードでログインできます。",
+      "Disable SSO and revoke its browser sessions? Local accounts remain available.": "SSOを無効にしてSSOのブラウザセッションを取り消しますか？ローカルアカウントは引き続き利用できます。",
+      "Local accounts remain available. SSO accounts must be added by an administrator.": "ローカルアカウントは引き続き利用できます。SSOアカウントの追加には管理者権限が必要です。",
+      "SSO requires HTTPS or localhost. Sign in with a local username and password when using HTTP.": "SSOにはHTTPSまたはlocalhostが必要です。HTTPではローカルのユーザー名とパスワードでログインしてください。"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content > div > .row > :is(button, a.sb-button), #root .sb-management-server-settings > .sb-settings-content > div > div > .row > button",
+    "field": "text",
+    "messages": {
+      "Continue setup": "設定を続ける",
+      "Edit": "編集",
+      "Set up SSO": "SSOを設定",
+      "Add SSO user": "SSOユーザーを追加",
+      "Disable SSO": "SSOを無効にする",
+      "Confirm disable": "無効化を確定",
+      "Cancel": "キャンセル"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content > div > dl > dt, #root .sb-management-server-settings > .sb-settings-content > div > div > section > dl > dt, #root .sb-settings-content label[for^='oidc-']",
+    "field": "text",
+    "messages": {
+      "Provider": "プロバイダー",
+      "Issuer": "発行元",
+      "Server address": "サーバーのアドレス",
+      "Issuer URL": "発行元URL",
+      "Callback URL": "コールバックURL",
+      "Client ID": "クライアントID",
+      "Client secret": "クライアントシークレット",
+      "Workspace domain": "Workspaceドメイン",
+      "Sign-in button label": "ログインボタンのラベル",
+      "Sign-in button": "ログインボタン",
+      "Test identity": "テスト用ID",
+      "Email verified": "メールアドレスの確認",
+      "Organization policy": "組織のポリシー",
+      "Provisioned account": "登録済みアカウント"
+    }
+  },
+  {
+    "selector": "#root #oidc-secret",
+    "field": "placeholder",
+    "messages": {
+      "Saved secret — leave blank to keep": "保存済み（変更しない場合は空欄）"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content form:has(#oidc-provider) > fieldset > .sb-help-text",
+    "field": "text",
+    "messages": {
+      "Uses the server address set under Settings → Server.": "「設定」→「サーバー」のアドレスを使用します。",
+      "The public HTTPS address people use to sign in to this server.": "このサーバーへのログインに使用する公開HTTPSアドレスです。",
+      "Create a Web application OAuth client in Google Cloud and add the callback below as an authorized redirect URI. Configure the consent screen for your Workspace organization.": "Google Cloudでウェブアプリケーション用のOAuthクライアントを作成し、次のコールバックを承認済みのリダイレクトURIに追加します。Workspace組織の同意画面も設定してください。",
+      "Create a confidential OIDC client using Authorization Code with PKCE and the openid, email, and profile scopes. Register this exact callback URL.": "PKCE付き認可コードフローを使用する機密OIDCクライアントを作成し、openid、email、profileスコープを指定します。次のコールバックURLをそのまま登録してください。",
+      "Sign-in requires this verified Google Workspace organization.": "指定した確認済みGoogle Workspace組織のアカウントだけがログインできます。"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content div:has(> form #oidc-provider) > h2, #root .sb-management-server-settings > .sb-settings-content form:has(#oidc-provider) > fieldset > .row > :is(button, span[role=status])",
+    "field": "text",
+    "messages": {
+      "Connect a sign-in provider": "ログインプロバイダーを接続",
+      "Copy callback URL": "コールバックURLをコピー",
+      "Copied.": "コピーしました。",
+      "Saving…": "保存中…",
+      "Save and test sign-in": "保存してログインをテスト",
+      "Cancel": "キャンセル"
+    }
+  },
+  {
+    "selector": "#root .sb-management-server-settings > .sb-settings-content form:has(#oidc-provider) + div :is(p[role=status], button), #root .sb-management-server-settings > .sb-settings-content form:has(#oidc-provider) + section :is(h2, p, button, label)",
+    "field": "text",
+    "messages": {
+      "Complete sign-in in the test window. Your administrator session stays signed in.": "テスト用ウィンドウでログインを完了してください。管理者のログイン状態は維持されます。",
+      "Open sign-in test window": "ログインテスト用ウィンドウを開く",
+      "Cancel test": "テストを中止",
+      "Review and enable": "確認して有効にする",
+      "The saved configuration passed its sign-in test.": "保存した設定でのログインテストに成功しました。",
+      "Only accounts added by an administrator can sign in.": "管理者が追加したアカウントだけがログインできます。",
+      "Replace the connected provider and revoke its SSO browser sessions. Existing accounts will need explicit identity review.": "接続済みのプロバイダーを置き換え、SSOのブラウザセッションを取り消します。既存アカウントは個別の本人確認が必要です。",
+      "Enable SSO": "SSOを有効にする"
+    }
+  },
+  {
+    "selector": "#root form.sb-login-protection > h2, #root .sb-login-protection details > summary, #root .sb-login-protection .sb-field > label, #root .sb-login-protection .sb-checkbox-field-line > label",
+    "field": "text",
+    "messages": {
+      "Login protection": "ログイン保護",
+      "Enable login protection": "ログイン保護を有効にする",
+      "Advanced settings": "詳細設定",
+      "Trusted proxies": "信頼するプロキシ",
+      "Trust Cloudflare Proxy": "Cloudflareプロキシを信頼する",
+      "Proxy IP addresses": "プロキシのIPアドレス",
+      "Maximum cooldown (seconds)": "最大待機時間（秒）",
+      "Concurrent password checks": "パスワード照合の同時実行数"
+    }
+  },
+  {
+    "selector": "#root .sb-login-protection > .sb-user-table th",
+    "field": "text",
+    "messages": {
+      "Protection": "保護対象",
+      "Failed attempts": "失敗回数",
+      "Initial cooldown (s)": "初回待機時間（秒）",
+      "Per account": "アカウントごと",
+      "Per IP address": "IPアドレスごと",
+      "Per account and IP": "アカウントとIPの組み合わせごと"
+    }
+  },
+  {
+    "selector": "#root .sb-login-protection > .sb-user-table input[type=number]",
+    "field": "aria-label",
+    "messages": {
+      "Failures per account": "アカウントごとの失敗回数",
+      "Account cooldown (seconds)": "アカウントの待機時間（秒）",
+      "Failures per IP address": "IPアドレスごとの失敗回数",
+      "IP cooldown (seconds)": "IPの待機時間（秒）",
+      "Failures per account and IP": "アカウントとIPの組み合わせごとの失敗回数",
+      "First delay for this pair (seconds)": "この組み合わせの初回待機時間（秒）"
+    }
+  },
+  {
+    "selector": "#root .sb-login-protection .row > button",
+    "field": "text",
+    "messages": {
+      "Confirm restore": "復元を確定",
+      "Cancel": "キャンセル",
+      "Save and trust proxies": "保存してプロキシを信頼する",
+      "Save changes": "変更を保存",
+      "Restore defaults": "初期設定に戻す"
+    }
+  },
+  {
+    "selector": "#root .sb-login-protection > p, #root .sb-login-protection > details > p.sb-help-text, #root .sb-login-protection .sb-alert-warning",
+    "field": "text",
+    "messages": {
+      "Limits apply to all password sign-ins. Sync and active sessions are unaffected.": "すべてのパスワードログインに制限が適用されます。同期や既存のセッションには影響しません。",
+      "Failed sign-ins will no longer trigger cooldowns. The limit on concurrent checks still applies.": "ログインに失敗しても待機時間は発生しません。同時実行数の制限は引き続き適用されます。",
+      "Each further failure doubles the delay up to the maximum. If several rules apply, the longest delay wins.": "失敗するたびに上限まで待機時間が倍になります。複数の規則に該当する場合は最も長い待機時間が適用されます。",
+      "More concurrent checks use more memory. When all slots are busy, new sign-ins must wait.": "同時実行数が多いほどメモリ使用量が増えます。上限に達すると新しいログインは待機します。",
+      "Restore default limits and remove manually trusted proxies? Unsaved edits will be discarded. Environment settings stay in effect.": "制限を初期値に戻し、手動で追加した信頼済みプロキシを削除しますか？未保存の変更は破棄されます。環境変数による設定は維持されます。"
+    }
+  }
+]

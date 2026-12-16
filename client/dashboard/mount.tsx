@@ -1,3 +1,4 @@
+import "../i18n/dashboard.ts";
 import { render } from "preact";
 import { App } from "./components/App.tsx";
 import {

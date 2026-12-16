@@ -1,3 +1,4 @@
+import "../i18n/auth.ts";
 import { Alert, Button } from "@silverbulletmd/silverbullet/ui";
 import { render } from "preact";
 import { useEffect, useState } from "preact/hooks";

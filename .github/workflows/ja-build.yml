@@ -1,0 +1,78 @@
+name: SilverBullet Japanese binaries
+
+on:
+  push:
+    branches: [ja]
+  pull_request:
+    branches: [ja]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ja-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  binary:
+    if: github.repository == 'Keitinn/silverbullet'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+            host: x86_64-unknown-linux-gnu
+          - runner: ubuntu-24.04-arm
+            platform: linux-arm64
+            host: aarch64-unknown-linux-gnu
+          - runner: macos-15
+            platform: macos-arm64
+            host: aarch64-apple-darwin
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Check native toolchain
+        run: |
+          rustc -vV
+          rustc -vV | grep -Fx 'host: ${{ matrix.host }}'
+      - run: npm ci
+      - run: make build-rs
+      - name: Verify embedded Japanese assets without the on-disk bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          file target/release/silverbullet
+          mv client_bundle "$RUNNER_TEMP/expected-bundle"
+          trap 'mv "$RUNNER_TEMP/expected-bundle" client_bundle' EXIT
+          python3 scripts/verify-ja-binary.py --bundle "$RUNNER_TEMP/expected-bundle"
+      - name: Check overlay and browser behavior
+        if: matrix.platform == 'linux-x86_64'
+        run: |
+          npx vitest run client/i18n
+          npx playwright install chromium
+          npx playwright test --config=playwright.ja.config.ts
+          npx playwright test --project=release
+      - name: Archive binary with its MIT license
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="silverbullet-ja-${{ matrix.platform }}.tar.gz"
+          tar -czf "$archive" LICENSE.md -C target/release silverbullet
+          shasum -a 256 "$archive" > "$archive.sha256"
+          shasum -a 256 -c "$archive.sha256"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: silverbullet-ja-${{ matrix.platform }}
+          path: |
+            silverbullet-ja-${{ matrix.platform }}.tar.gz
+            silverbullet-ja-${{ matrix.platform }}.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 14

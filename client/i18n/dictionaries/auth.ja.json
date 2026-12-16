@@ -1,0 +1,134 @@
+[
+  {
+    "selector": "#root form#login > h1, #root form#login button[type=submit]",
+    "field": "text",
+    "messages": {
+      "Sign in": "ログイン"
+    }
+  },
+  {
+    "selector": "#root #login > [role=separator]",
+    "field": "text",
+    "messages": {
+      "or use a local account": "またはローカルアカウントでログイン"
+    }
+  },
+  {
+    "selector": "#root #login .sb-field > label[for=username], #root #login .sb-field > label[for=password]",
+    "field": "text",
+    "messages": {
+      "Username": "ユーザー名",
+      "Password": "パスワード"
+    }
+  },
+  {
+    "selector": "#root #login label[for=sharedComputer], #root #login label[for=clientEncryption]",
+    "field": "text",
+    "messages": {
+      "Shared computer (sign out when the browser closes)": "共有端末（ブラウザを閉じるとログアウト）",
+      "Encrypt local data on this device": "この端末のローカルデータを暗号化する"
+    }
+  },
+  {
+    "selector": "#root #login #clientEncryption-hint",
+    "field": "text",
+    "messages": {
+      "Applied when you open a space, you will be requested to reauthenticate (for secure key exchange).": "スペースを開く際に適用されます。安全に鍵を交換するため、再認証が必要です。",
+      "Encryption is completed when you open a space on this device.": "この端末でスペースを開くと暗号化が完了します。",
+      "SSO uses a separate passphrase to unlock encrypted data on this device.": "SSOでは、この端末の暗号化データを開くために専用のパスフレーズを使います。"
+    }
+  },
+  {
+    "selector": "#root #login #togglePassword, #root .floating-island .sb-password-field > button[aria-controls]",
+    "field": "text",
+    "messages": {
+      "Show": "表示",
+      "Hide": "非表示"
+    }
+  },
+  {
+    "selector": "#root #login #togglePassword, #root .floating-island .sb-password-field > button[aria-controls]",
+    "field": "aria-label",
+    "messages": {
+      "Show password": "パスワードを表示",
+      "Hide password": "パスワードを隠す"
+    }
+  },
+  {
+    "selector": "#root #login > .sb-alert-error",
+    "field": "text",
+    "messages": {
+      "Sign-in failed": "ログインできませんでした。",
+      "Could not reach the server — check your connection.": "サーバーに接続できません。ネットワーク接続を確認してください。",
+      "Invalid username or password": "ユーザー名またはパスワードが正しくありません。"
+    }
+  },
+  {
+    "selector": "#root .floating-island > footer > a[href='https://silverbullet.md']",
+    "field": "text",
+    "messages": {
+      "What is SilverBullet?": "SilverBulletとは？"
+    }
+  },
+  {
+    "selector": "#root .floating-island > h1, #root .sb-auth-content > h1",
+    "field": "text",
+    "messages": {
+      "Sign in": "ログイン",
+      "You are signed out": "ログアウトしました",
+      "Test provider sign-in": "プロバイダーでのログインをテスト",
+      "Sign-in interrupted": "ログインが中断されました",
+      "Unlock local data": "ローカルデータのロックを解除",
+      "Encrypt local data": "ローカルデータを暗号化"
+    }
+  },
+  {
+    "selector": "#root .floating-island > p, #root .sb-auth-content > p, #root .center > p[aria-busy=true]",
+    "field": "text",
+    "messages": {
+      "Loading sign-in…": "ログイン画面を読み込み中…",
+      "No logout is pending.": "保留中のログアウトはありません。",
+      "Removing local data…": "ローカルデータを削除中…",
+      "Local space data has been removed from this browser.": "このブラウザからスペースのローカルデータを削除しました。",
+      "Opening your sign-in provider…": "ログイン先を開いています…",
+      "Preparing local data…": "ローカルデータを準備中…",
+      "Sign in again to unlock local data with your password. Existing local data will be preserved.": "パスワードでローカルデータのロックを解除するには、再度ログインしてください。既存のデータは保持されます。"
+    }
+  },
+  {
+    "selector": "#root .floating-island > button, #root .sb-auth-content > button, #root .floating-island > a.sb-button",
+    "field": "text",
+    "messages": {
+      "Sign in": "ログイン",
+      "Retry cleanup": "削除を再試行",
+      "Start new sign-in": "ログインをやり直す",
+      "Continue with encryption": "暗号化して続行",
+      "Sign in to unlock": "ログインしてロックを解除"
+    }
+  },
+  {
+    "selector": "#root .floating-island label[for=local-passphrase], #root .floating-island label[for=local-passphrase-confirm]",
+    "field": "text",
+    "messages": {
+      "Local encryption passphrase": "ローカル暗号化用パスフレーズ",
+      "Confirm passphrase": "パスフレーズを再入力"
+    }
+  },
+  {
+    "selector": "#root .floating-island > form:not(#login) > .row > button[type=submit]",
+    "field": "text",
+    "messages": {
+      "Unlock": "ロックを解除",
+      "Enable local encryption": "ローカル暗号化を有効にする"
+    }
+  },
+  {
+    "selector": "#root .floating-island > form:not(#login) > p",
+    "field": "text",
+    "messages": {
+      "Enter the original local passphrase to unlock this browser's data.": "このブラウザのデータを開くには、最初に設定したパスフレーズを入力してください。",
+      "Choose a passphrase for local data in this browser.": "このブラウザのローカルデータ用にパスフレーズを設定してください。",
+      "It stays on this device and is separate from your provider account.": "この端末だけで使用し、認証プロバイダーのアカウントとは別に管理されます。"
+    }
+  }
+]

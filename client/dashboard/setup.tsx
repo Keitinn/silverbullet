@@ -1,3 +1,4 @@
+import "../i18n/setup.ts";
 import { render } from "preact";
 import { AuthHeader } from "./components/AuthHeader.tsx";
 import { Wizard } from "./components/Wizard.tsx";

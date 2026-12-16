@@ -1,0 +1,173 @@
+[
+  {
+    "selector": "#sb-boot-indicator .sb-boot-label",
+    "field": "text",
+    "messages": {
+      "Loading SilverBullet…": "SilverBulletを読み込み中…"
+    }
+  },
+  {
+    "selector": "#sb-top .sb-actions.hamburger > button.expander",
+    "field": "title",
+    "messages": {
+      "Open Menu": "メニューを開く"
+    }
+  },
+  {
+    "selector": "body:has(#sb-top .sb-actions button[aria-haspopup=menu][aria-expanded=true]) > .sb-anchored-menu > button",
+    "field": "text",
+    "messages": {
+      "Edit profile": "プロフィールを編集",
+      "Dashboard": "管理画面",
+      "Sign out": "ログアウト",
+      "Sign in": "ログイン"
+    }
+  },
+  {
+    "selector": "dialog.sb-modal-box .sb-prompt > .sb-prompt-buttons > button, dialog.sb-modal-box .sb-prompt > .sb-prompt-buttons > a.sb-button",
+    "field": "text",
+    "messages": {
+      "Cancel": "キャンセル",
+      "Ok": "OK",
+      "Open": "開く",
+      "Copy code": "コードをコピー",
+      "Copied": "コピーしました"
+    }
+  },
+  {
+    "selector": "dialog.sb-modal-box .sb-prompt > .sb-prompt-buttons + div",
+    "field": "text",
+    "messages": {
+      "Waiting for approval…": "承認待ち…"
+    }
+  },
+  {
+    "selector": ".sb-nav-root > .sb-nav-header .sb-nav-close, dialog.sb-modal-box .sb-icon-picker-modal button.sb-nav-close",
+    "field": "title",
+    "messages": {
+      "Close": "閉じる"
+    }
+  },
+  {
+    "selector": ".sb-nav-root > .sb-nav-header .sb-nav-close, dialog.sb-modal-box .sb-icon-picker-modal button.sb-nav-close",
+    "field": "aria-label",
+    "messages": {
+      "Close": "閉じる"
+    }
+  },
+  {
+    "selector": ".sb-nav-root > .sb-nav-body > .sb-nav-notice",
+    "field": "text",
+    "messages": {
+      "This segment is unavailable right now": "この項目は現在利用できません。",
+      "This selection is unavailable right now": "選択した項目は現在利用できません。"
+    }
+  },
+  {
+    "selector": ".sb-keyboard-bar[role=toolbar]",
+    "field": "aria-label",
+    "messages": {
+      "Editing shortcuts": "編集ショートカット"
+    }
+  },
+  {
+    "selector": ".sb-keyboard-bar > button.sb-keyboard-bar-dismiss",
+    "field": "title",
+    "messages": {
+      "Hide keyboard": "キーボードを隠す"
+    }
+  },
+  {
+    "selector": ".sb-keyboard-bar > button.sb-keyboard-bar-dismiss",
+    "field": "aria-label",
+    "messages": {
+      "Hide keyboard": "キーボードを隠す"
+    }
+  },
+  {
+    "selector": ".sb-wb-lib-section",
+    "field": "aria-label",
+    "messages": {
+      "Installed": "インストール済み",
+      "Available": "利用可能",
+      "Repositories": "リポジトリ"
+    }
+  },
+  {
+    "selector": ".sb-wb-libraries .sb-wb-lib-head > h3.sb-wb-lib-title",
+    "field": "text",
+    "messages": {
+      "Installed": "インストール済み",
+      "Available": "利用可能",
+      "Repositories": "リポジトリ"
+    }
+  },
+  {
+    "selector": ".sb-wb-libraries > .sb-wb-toolbar > button, .sb-wb-libraries .sb-wb-lib-head-actions > button, .sb-wb-libraries .sb-wb-lib-card-head > button",
+    "field": "text",
+    "messages": {
+      "Install…": "インストール…",
+      "Installing…": "インストール中…",
+      "Add repository…": "リポジトリを追加…",
+      "Adding…": "追加中…",
+      "Check for updates": "更新を確認",
+      "Checking…": "確認中…",
+      "Update all": "すべて更新",
+      "Updating…": "更新中…",
+      "Install": "インストール"
+    }
+  },
+  {
+    "selector": ".sb-wb-libraries > .sb-wb-toolbar > button, .sb-wb-libraries .sb-wb-lib-head-actions > button",
+    "field": "title",
+    "messages": {
+      "Update all installed libraries": "インストール済みのライブラリをすべて更新",
+      "Update all repositories": "すべてのリポジトリを更新"
+    }
+  },
+  {
+    "selector": ".sb-nav-root > .sb-nav-header .sb-dock-menu-anchor > button.sb-dock-button",
+    "field": "title",
+    "messages": {
+      "Shown as: Top of page. Change placement": "表示位置：ページ上部。配置を変更",
+      "Shown as: Bottom of page. Change placement": "表示位置：ページ下部。配置を変更",
+      "Shown as: Left sidebar. Change placement": "表示位置：左サイドバー。配置を変更",
+      "Shown as: Right sidebar. Change placement": "表示位置：右サイドバー。配置を変更",
+      "Shown as: Bottom panel. Change placement": "表示位置：下部パネル。配置を変更",
+      "Shown as: Modal window. Change placement": "表示位置：モーダルウィンドウ。配置を変更"
+    }
+  },
+  {
+    "selector": ".sb-nav-root > .sb-nav-header .sb-dock-menu-anchor > button.sb-nav-actions",
+    "field": "title",
+    "messages": {
+      "Widget actions": "ウィジェットの操作"
+    }
+  },
+  {
+    "selector": ".sb-nav-root > .sb-nav-header .sb-dock-menu-anchor > button.sb-dock-button",
+    "field": "aria-label",
+    "messages": {
+      "Shown as: Top of page. Change placement": "表示位置：ページ上部。配置を変更",
+      "Shown as: Bottom of page. Change placement": "表示位置：ページ下部。配置を変更",
+      "Shown as: Left sidebar. Change placement": "表示位置：左サイドバー。配置を変更",
+      "Shown as: Right sidebar. Change placement": "表示位置：右サイドバー。配置を変更",
+      "Shown as: Bottom panel. Change placement": "表示位置：下部パネル。配置を変更",
+      "Shown as: Modal window. Change placement": "表示位置：モーダルウィンドウ。配置を変更"
+    }
+  },
+  {
+    "selector": ".sb-nav-root > .sb-nav-header .sb-dock-menu-anchor > button.sb-nav-actions",
+    "field": "aria-label",
+    "messages": {
+      "Widget actions": "ウィジェットの操作"
+    }
+  },
+  {
+    "selector": ".sb-nav-root .sb-nav-spinner[role=status]",
+    "field": "aria-label",
+    "messages": {
+      "Loading": "読み込み中"
+    }
+  }
+]

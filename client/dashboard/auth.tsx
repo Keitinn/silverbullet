@@ -1,3 +1,4 @@
+import "../i18n/auth.ts";
 import { render } from "preact";
 import { type AuthConfig, SpaceLogin } from "./components/SpaceLogin.tsx";
 

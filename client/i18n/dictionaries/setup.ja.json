@@ -1,0 +1,110 @@
+[
+  {
+    "selector": "#root .sb-setup-content > form > h1, #root .sb-setup-content > h1",
+    "field": "text",
+    "messages": {
+      "Welcome to SilverBullet!": "SilverBulletへようこそ！",
+      "Create your first space": "最初のスペースを作成",
+      "Setup complete": "セットアップ完了"
+    }
+  },
+  {
+    "selector": "#root .sb-setup-content > form > h2",
+    "field": "text",
+    "messages": {
+      "Start from": "開始方法"
+    }
+  },
+  {
+    "selector": "#root .sb-setup-content > form > p, #root .sb-setup-content > p",
+    "field": "text",
+    "messages": {
+      "Step 1 of 2": "ステップ 1 / 2",
+      "Step 2 of 2": "ステップ 2 / 2",
+      "This server has not been configured yet. DO NOT PANIC! It only takes two quick steps: first creating an administrator account, then configuring your first space. You can add more spaces and users later (if you were so to desire).": "このサーバーの初期設定は2ステップです。まず管理者アカウントを作成し、次に最初のスペースを設定します。スペースやユーザーは後から追加できます。",
+      "It is wise, but not required, to create an admin account dedicated purely for admin purposes. You can add additional regular user accounts (with fewer permissions) later.": "管理専用のアカウントを作成することをおすすめします。権限を制限した一般ユーザーは後から追加できます。",
+      "Full name and email are used to attribute changes in revision history only.": "氏名とメールアドレスは変更履歴に編集者を記録するためにのみ使用します。",
+      "Where people reach this server for management and sign-in.": "管理画面やログインに使用するサーバーのアドレスです。",
+      "The files of a public repository are copied once, as a starting point.": "公開リポジトリのファイルを初回のみコピーします。",
+      "Setup complete — taking you to server management…": "セットアップが完了しました。管理画面に移動します…",
+      "The server is taking longer than expected — it may have failed to start. Check the server logs, then reload this page.": "サーバーの起動に時間がかかっています。起動に失敗した可能性があります。ログを確認してから再読み込みしてください。"
+    }
+  },
+  {
+    "selector": "#root .sb-setup-content > form > label[for^='setup-']",
+    "field": "text",
+    "messages": {
+      "Username": "ユーザー名",
+      "Password": "パスワード",
+      "Repeat password": "パスワードを再入力",
+      "Full name (optional)": "氏名（任意）",
+      "Email (optional)": "メールアドレス（任意）",
+      "Server address": "サーバーのアドレス",
+      "Git repository URL": "GitリポジトリのURL",
+      "Name of your first space": "最初のスペースの名前",
+      "Folder": "フォルダー",
+      "Revisions": "変更履歴"
+    }
+  },
+  {
+    "selector": "#root .sb-setup-content > form > .row > button",
+    "field": "text",
+    "messages": {
+      "Continue": "次へ",
+      "Back": "戻る",
+      "Finish setup": "セットアップを完了"
+    }
+  },
+  {
+    "selector": "#root .sb-setup-content > form > [id^='setup-'][id$='-error'], #root .sb-setup-content #space-binding-error",
+    "field": "text",
+    "messages": {
+      "Required": "入力してください。",
+      "Passwords do not match": "パスワードが一致しません。"
+    }
+  },
+  {
+    "selector": "#root .sb-setup-content > form > .sb-alert-error",
+    "field": "text",
+    "messages": {
+      "Could not load the starter kits.": "スターターキットを読み込めませんでした。",
+      "Request failed": "リクエストに失敗しました。"
+    }
+  },
+  {
+    "selector": "#root label[for=space-hostname], #root label[for=space-new-hostname], #root label[for=space-binding-path], #root #space-hostname > option[value=new]",
+    "field": "text",
+    "messages": {
+      "Hostname": "ホスト名",
+      "New hostname": "新しいホスト名",
+      "Path": "パス"
+    }
+  },
+  {
+    "selector": "#root #space-new-hostname",
+    "field": "placeholder",
+    "messages": {
+      "notes.example.com or notes.home:3000": "notes.example.com または notes.home:3000"
+    }
+  },
+  {
+    "selector": "#root span.sb-dashboard-error[role=status], #root span.sb-dashboard-ok[role=status], #root span.sb-dashboard-warn[role=status]",
+    "field": "text",
+    "messages": {
+      "Use an ASCII DNS name or canonical IPv4 address, optionally followed by a port from 1 to 65535.": "ASCIIのDNS名または標準形式のIPv4アドレスを入力してください。ポート番号（1〜65535）も指定できます。",
+      "Checking hostname…": "ホスト名を確認中…",
+      "✓ hostname reaches this server": "✓ このサーバーに接続できました",
+      "hostname reaches a different server": "別のサーバーに接続されています",
+      "could not verify: hostname does not reach this server from your browser (DNS or proxy not set up yet?)": "ブラウザからこのサーバーに接続できません。DNSやプロキシの設定を確認してください。"
+    }
+  },
+  {
+    "selector": "#root :is(#setup-revisions, #space-revisions) > option:is([value=disabled], [value=managed], [value=unmanaged])",
+    "field": "text",
+    "messages": {
+      "Disabled: revision support switched off": "無効：変更履歴を使用しない",
+      "Managed: SilverBullet periodically commits automatically": "自動管理：SilverBulletが定期的に変更をコミット",
+      "Unmanaged: show revisions only, no auto commit": "手動管理：履歴の表示のみ、自動コミットなし"
+    }
+  }
+]

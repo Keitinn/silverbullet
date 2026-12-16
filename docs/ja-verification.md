@@ -79,8 +79,8 @@ PASS production Notion ZIP: replay detected existing destination and retained or
 
 ## GitHub Actions
 
-[日本語版 3 環境のビルドと成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319)。日本語ビルドは Linux x86_64、Linux arm64、macOS arm64 の各ネイティブ環境で実行する。フォーク側で上流 `CI` を設定から手動で無効化した。残り 4 個の上流 YAML はワークフローとして当該フォークでは登録されていなかった。上流の YAML 自体は編集していない。
+[日本語版ビルドと Linux 成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319)。日本語ビルドの GitHub Actions は Linux x86_64 と Linux arm64 のみで実行する。フォーク側で上流 `CI` を設定から手動で無効化した。残り 4 個の上流 YAML はワークフローとして当該フォークでは登録されていなかった。上流の YAML 自体は編集していない。
 
 - [Linux x86_64 成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319/artifacts/16949945860): 成功。単体配信と、日本語・英語の release ブラウザテストを含む。
 - [Linux arm64 成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319/artifacts/16949030984): 成功。単体配信の検証を含む。
-- macOS arm64: 記録時点ではランナー待ち。最新状況は上の実行ページを参照。
+- macOS arm64: GitHub Actions のジョブは開始前にキャンセル済み。日本語版ワークフローの対象から削除したため、今後は実行しない。実機ビルドは未実施。

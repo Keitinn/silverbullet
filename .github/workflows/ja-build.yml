@@ -45,6 +45,7 @@ jobs:
           rustc -vV
           rustc -vV | grep -Fx 'host: ${{ matrix.host }}'
       - run: npm ci
+        id: install
       - run: make build-rs
       - name: Verify embedded Japanese assets without the on-disk bundle
         shell: bash
@@ -77,3 +78,9 @@ jobs:
             silverbullet-ja-${{ matrix.platform }}.tar.gz.sha256
           if-no-files-found: error
           retention-days: 14
+      - name: Type-check the application and E2E tests
+        if: ${{ !cancelled() && matrix.platform == 'linux-x86_64' && steps.install.outcome == 'success' }}
+        run: npm run check
+      - name: Run the full unit test suite
+        if: ${{ !cancelled() && matrix.platform == 'linux-x86_64' && steps.install.outcome == 'success' }}
+        run: npx vitest run

@@ -79,6 +79,12 @@ function indexRules(rules: Rule[]) {
   return index;
 }
 
+const progressLabels: Record<string, string> = {
+  sync: "同期",
+  rename: "名前変更",
+  index: "インデックス作成",
+};
+
 function dynamic(
   screen: Screen,
   element: Element,
@@ -90,14 +96,11 @@ function dynamic(
     field === "title" &&
     element.matches("#sb-top .sb-sync-progress > .progress-wrapper")
   ) {
-    const progress = /^(sync|rename) progress: (100|[1-9]?\d)%$/.exec(source);
+    const progress = /^(sync|rename|index) progress: (100|[1-9]?\d)%$/.exec(
+      source,
+    );
     if (progress)
-      return (
-        (progress[1] === "sync" ? "同期" : "名前変更") +
-        "の進捗: " +
-        progress[2] +
-        "%"
-      );
+      return `${progressLabels[progress[1]]}の進捗: ${progress[2]}%`;
   }
   if (
     screen === "dashboard" &&
@@ -300,6 +303,11 @@ export function install(screen: Screen, rules: Rule[]) {
     for (const element of added) scan(element);
   });
 
+  const printStyle = document.createElement("style");
+  printStyle.textContent =
+    "@media print { #sb-ja-language { display: none !important; } }";
+  document.head.append(printStyle);
+
   const button = document.createElement("button");
   button.type = "button";
   button.id = "sb-ja-language";
@@ -358,5 +366,6 @@ export function install(screen: Screen, rules: Rule[]) {
     observer.disconnect();
     for (const node of history.keys()) restore(node);
     button.remove();
+    printStyle.remove();
   };
 }

@@ -189,6 +189,28 @@ test("constrains percentages and leaves user-configured actions and commands unt
   }
 });
 
+test("translates only index progress titles in the indicator and restores the latest percentage", async () => {
+  root.id = "sb-root";
+  root.innerHTML =
+    '<div id="sb-top"><div class="sb-sync-progress"><div class="progress-wrapper" title="index progress: 0%"></div></div><button title="index progress: 0%"></button></div>';
+  dispose = install("editor", editor);
+  const indicator = root.querySelector<HTMLElement>(".progress-wrapper")!;
+  expect(indicator.title).toBe("インデックス作成の進捗: 0%");
+  expect(root.querySelector("button")!.title).toBe("index progress: 0%");
+  for (const [source, expected] of [
+    ["index progress: 42%", "インデックス作成の進捗: 42%"],
+    ["index progress: 101%", "index progress: 101%"],
+    ["index progress: 1%/Save", "index progress: 1%/Save"],
+    ["index progress: 100%", "インデックス作成の進捗: 100%"],
+  ]) {
+    indicator.title = source;
+    await settle();
+    expect(indicator.title).toBe(expected);
+  }
+  toggle().click();
+  expect(indicator.title).toBe("index progress: 100%");
+});
+
 test("preserves Preact's split count nodes and rejects non-numeric summaries", async () => {
   const view = (count: number | string) =>
     h(

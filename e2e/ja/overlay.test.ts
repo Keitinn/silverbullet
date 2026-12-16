@@ -298,6 +298,10 @@ test("isolated release: English command lookup, one-click switching and unchange
     await expect(currentPage(page)).toHaveValue("Users");
     expect(await docText(page)).toBe(sample);
     await checkLayout(page);
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator(toggle)).toHaveCSS("display", "none");
+    await page.emulateMedia({ media: "screen" });
+    await expect(page.locator(toggle)).toBeVisible();
 
     await editor.click();
     await page.keyboard.press(`${mod}+/`);

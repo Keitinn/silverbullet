@@ -66,6 +66,7 @@ async function capture(page: Page, name: string) {
 async function withRelease(
   fresh: boolean,
   run: (url: string, space: string) => Promise<void>,
+  admin?: { username: string; password: string },
 ) {
   const work = await mkdtemp(join(tmpdir(), "sb-ja-binary-"));
   const bin = join(work, "silverbullet");
@@ -79,7 +80,11 @@ async function withRelease(
     expect(await readdir(work)).toEqual(["silverbullet"]);
     root = fresh
       ? await mkdtemp(join(tmpdir(), "sb-ja-setup-"))
-      : provisionDataRoot(space, { access: "write" }, bin);
+      : provisionDataRoot(
+          space,
+          { access: admin ? "none" : "write", admin },
+          bin,
+        );
     if (!fresh) await writeFile(join(space, "Users.md"), sample);
     const port = await getFreePort();
     const url = `http://127.0.0.1:${port}`;
@@ -148,6 +153,10 @@ test("isolated release: setup, login, Dashboard, users and access survive rerend
     await page.goto(`${url}/.setup/`);
     const welcome = page.locator(".sb-setup-content h1");
     await expect(welcome).toHaveText("Welcome to SilverBullet!");
+    await expect(page.locator(toggle)).toHaveCount(0);
+    await page.evaluate((key) => localStorage.setItem(key, "en"), language);
+    await page.reload();
+    await expect(welcome).toHaveText("Welcome to SilverBullet!");
     await clickLanguage(page, "ja");
     await expect(welcome).toHaveText("SilverBulletへようこそ！");
     await checkLayout(page);
@@ -165,6 +174,7 @@ test("isolated release: setup, login, Dashboard, users and access survive rerend
     await expect(page.locator("#login > h1")).toHaveText("ログイン", {
       timeout: 45_000,
     });
+    await expect(page.locator('script[src$="central.js"]')).toHaveCount(1);
     await capture(page, "login");
     await page.locator("#username").fill("admin");
     await page.locator("#password").fill(secret);
@@ -244,6 +254,9 @@ test("isolated release: setup, login, Dashboard, users and access survive rerend
     );
     await page.reload();
     await expect(write).toBeChecked();
+    await expect(columns).toHaveText(original);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await checkLayout(page);
     await expect(columns).toHaveText(original);
     expect(errors).toEqual([]);
     console.log(
@@ -337,4 +350,41 @@ test("isolated release: English command lookup, one-click switching and unchange
       "PASS editor: English command executed in Japanese UI; protected content unchanged, only intentional edit saved",
     );
   });
+});
+
+test("local login shells preserve entered values and the space name", async ({
+  page,
+}) => {
+  const admin = { username: "Users", password: randomUUID() };
+  await withRelease(
+    false,
+    async (url) => {
+      await page.addInitScript(
+        (key) => localStorage.setItem(key, "ja"),
+        language,
+      );
+      await page.goto(`${url}/.dashboard/login`);
+      await expect(page.locator('script[src$="dashboard.js"]')).toHaveCount(1);
+      await expect(page.locator("#login > h1")).toHaveText("ログイン");
+      await page.goto(`${url}/.auth`);
+      await expect(page.locator('script[src$="auth.js"]')).toHaveCount(1);
+      await expect(page.locator("#login > h1")).toHaveText("ログイン");
+      await expect(page.locator(".sb-auth-description")).toContainText("Main");
+      await page.locator("#username").fill(admin.username);
+      await clickLanguage(page, "en");
+      await expect(page.locator("#login > h1")).toHaveText("Sign in");
+      await clickLanguage(page, "ja");
+      await expect(page.locator("#username")).toHaveValue(admin.username);
+      await expect(page.locator("#login > h1")).toHaveText("ログイン");
+      await page.locator("#password").fill(admin.password);
+      await page.locator("#login button[type=submit]").click();
+      await expect(page.locator("#sb-editor .cm-content")).toBeVisible({
+        timeout: 45_000,
+      });
+      console.log(
+        "PASS local login: Dashboard and per-space Japanese forms, name and username unchanged, editor opened",
+      );
+    },
+    admin,
+  );
 });

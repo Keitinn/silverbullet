@@ -319,3 +319,37 @@ test("uses only fixed editor controls, not a configured action with the same Eng
   expect(close.title).toBe("Close");
   expect(close.getAttribute("aria-label")).toBe("Close");
 });
+
+test("unconfigured webdriver leaves the English DOM untouched, but explicit preferences opt in", async () => {
+  const webdriver = vi
+    .spyOn(navigator, "webdriver", "get")
+    .mockReturnValue(true);
+  localStorage.removeItem(storageKey);
+  document.documentElement.lang = "en-GB";
+  root.innerHTML = '<form id="login"><h1>Sign in</h1></form>';
+  const original = document.documentElement.outerHTML;
+  expect(install("auth", auth)).toBeUndefined();
+  expect(document.documentElement.outerHTML).toBe(original);
+  root.querySelector("h1")!.textContent = "Sign in";
+  await settle();
+  expect(document.documentElement.outerHTML).toBe(original);
+
+  localStorage.setItem(storageKey, "en");
+  dispose = install("auth", auth);
+  expect(toggle().textContent).toBe("日本語");
+  expect(root.querySelector("h1")!.textContent).toBe("Sign in");
+  toggle().click();
+  expect(root.querySelector("h1")!.textContent).toBe("ログイン");
+
+  dispose?.();
+  dispose = install("auth", auth);
+  expect(toggle().textContent).toBe("English");
+  expect(root.querySelector("h1")!.textContent).toBe("ログイン");
+
+  webdriver.mockReturnValue(false);
+  dispose?.();
+  localStorage.removeItem(storageKey);
+  dispose = install("auth", auth);
+  expect(toggle().textContent).toBe("English");
+  expect(root.querySelector("h1")!.textContent).toBe("ログイン");
+});

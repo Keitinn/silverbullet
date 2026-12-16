@@ -3,6 +3,10 @@ name: SilverBullet Japanese binaries
 on:
   push:
     branches: [ja]
+    paths-ignore:
+      - "docs/ja-l10n.md"
+      - "docs/ja-l10n-images/**"
+      - "docs/ja-verification.md"
   pull_request:
     branches: [ja]
   workflow_dispatch:

@@ -8,7 +8,7 @@
 
 - 選択はブラウザの `localStorage` の `silverbullet.ui.language` に `ja` または `en` として保存します。同じオリジンで次に開いた画面にも適用されます。サーバーや Markdown には保存しません。
 - 公式ドキュメントの英語名で探せるよう、コマンドパレットの項目名は英語のままです。検索対象・実行するコマンド・キーバインドを変更しません。
-- 自動ブラウザ（`navigator.webdriver`）で設定がなければ英語になります。既存の英語テストはそのまま、新しい日本語テストは表示言語を明示して実行します。
+- 自動ブラウザ（`navigator.webdriver`）で表示言語が未設定の場合は、翻訳もボタンの追加も行いません。自動テストで言語切り替えを確認する場合は、先に `localStorage` に `en` または `ja` を明示します。
 
 ## 変更範囲
 
@@ -79,7 +79,7 @@ make test-e2e-release
 
 フォークで Actions を有効にする際は、上流から引き継いだ `CI`（`ci.yml`）を無効にした状態で運用してください。上流の `main`・タグ・手動実行には公開処理が含まれます。日本語版に公開用のシークレットは不要です。
 
-[SilverBullet Japanese binaries](../.github/workflows/ja-build.yml) は `Keitinn/silverbullet` の `ja` への push と `ja` 宛てのプルリクエストが対象です。GitHub の手動実行ボタンはワークフローが既定ブランチにもある場合だけ使えます。
+[SilverBullet Japanese binaries](../.github/workflows/ja-build.yml) は `Keitinn/silverbullet` の `ja` への push と `ja` 宛てのプルリクエストが対象です。この手順書・検証記録・画面例だけの push では再ビルドしません。GitHub の手動実行ボタンはワークフローが既定ブランチにもある場合だけ使えます。
 
 | 配布先 | ランナー | 成果物名 |
 | --- | --- | --- |

@@ -50,14 +50,14 @@ const protectedAreas = [
   ".notion-db-tabs",
 ].join(",");
 
-function initialLanguage() {
+function initialLanguage(): "ja" | "en" | undefined {
   try {
     const saved = localStorage.getItem(languageKey);
     if (saved === "ja" || saved === "en") return saved;
   } catch {
     // Private windows can disallow storage. Toggling still works in this tab.
   }
-  return navigator.webdriver ? "en" : "ja";
+  return navigator.webdriver ? undefined : "ja";
 }
 
 // Keep exact matches indexed by the source string. Never evaluate data from
@@ -131,6 +131,13 @@ export function install(screen: Screen, rules: Rule[]) {
   )
     return;
 
+  // Unconfigured automation exercises the original English DOM, without
+  // even a language button or observer. Browser tests for this overlay set
+  // an explicit preference; ordinary browsers opt in by default.
+  const initial = initialLanguage();
+  if (initial === undefined) return;
+  let language = initial;
+
   const scope =
     screen === "editor"
       ? "#sb-root, #sb-boot-indicator, body > dialog.sb-modal-box, body > .sb-anchored-menu, body > .sb-notifications"
@@ -168,8 +175,6 @@ export function install(screen: Screen, rules: Rule[]) {
       }
     }
   }
-
-  let language = initialLanguage();
 
   function translate(
     element: Element,

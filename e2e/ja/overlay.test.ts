@@ -339,7 +339,7 @@ test("isolated release: English command lookup, one-click switching and unchange
     const file = join(space, "Users.md");
     expect(await readFile(file, "utf8")).toBe(sample);
     await editor.focus();
-    await page.keyboard.press(`${mod}+End`);
+    await page.keyboard.press(mod === "Meta" ? "Meta+ArrowDown" : "Control+End");
     await page.keyboard.insertText(" — Save");
     await clickLanguage(page, "en");
     await clickLanguage(page, "ja");

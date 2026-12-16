@@ -55,15 +55,18 @@ PASS 74 JavaScript files match the isolated release binary
 | `data_block_preview.test.ts` の単独再試行 | 上流・日本語版ともに `Tests 17 passed (17)`。全体実行の失敗を打ち消すものではない。 |
 | 日本語版 `make test-browser`（初回） | `4 failed`、`35 passed (3.0m)`。 |
 | 改変していない上流の `make test-browser` | `3 failed`、`36 passed (2.4m)`。 |
+| 日本語版の既存 Chromium E2E（`npx playwright test --project=chromium --workers=2`） | `6 failed`、`122 passed (11.5m)`。管理画面のホスト名設定、HTTP ログイン、履歴、MCP 操作の表示、オフライン保存、最近の変更の 6 ケース。 |
 | 日本語版 `cargo test --workspace --all-features` | `multi_serves_on_unix_socket` が `server did not boot in time`、当該スイート `16 passed; 1 failed`。このクラウドでは Python の `socket.socket(AF_UNIX)` でも `PermissionError: [Errno 1] Operation not permitted`。 |
 
 Unix ソケットの 1 件を除いて Rust を再実行した場合も、`silverbullet-server --lib` が `1466 passed; 150 failed; 2 ignored`。改変していないリビジョン管理処理などで `auto-commit not allowed for this repo`、`fatal: not a git repository` が出た。こちらは原因を特定できていない。
+
+Chromium E2E では `getaddrinfo EAI_AGAIN team.localhost`、`net::ERR_EMPTY_RESPONSE`（`http.test`）、履歴関連の期待値の不一致、オフライン編集の保存確認エラーなどが出た。同じクラウドで既存 6 ケースだけを選び、改変していない上流のフロントエンド資産と同じ Rust デバッグバイナリで再試行したときも `6 failed`。同じテストが失敗したことを示すが、すべてのエラー箇所や根本原因まで一致したという意味ではない。
 
 初回の Vitest では `block_directive.test.ts`、`baked_section.test.ts` と、ObjectIndex の `Event hook is not initialized` が出た。ブラウザ側は `pointer-preview.test.ts` の 66・98・215 行の失敗が上流と共通。238 行のケースはフォークで翻訳処理を起動しない最終コードでも個別に失敗し、同クラウドでの単独上流実行では成功した。この差の原因は未確定であり、既存テストがすべて通った、または全失敗が上流原因だとは判断していない。
 
 ## Notion DB 拡張との互換性
 
-[Notion DB `55efdf1`](https://github.com/Keitinn/silverbullet-notion-db/commit/55efdf12a6fdf4fd80a318936d967c10784fb00d) を変更せず、同じ release バイナリに入れた架空のスペースで検査した。`acceptance/run` と `import/run` はともに終了コード 0。日本語モードでの追加検査では次を確認した。
+[Notion DB `55efdf1`](https://github.com/Keitinn/silverbullet-notion-db/commit/55efdf12a6fdf4fd80a318936d967c10784fb00d) を変更せず、同じ release バイナリに入れた架空のスペースで検査した。既存スイートの `acceptance/run`、`acceptance/run-saved.sh`、`acceptance/run-phase-c.sh`、`import/run`、`multi-user/run`、`lua/run-form`、`lua/run-edit` はすべて終了コード 0。Importer 単体テストも `tests 16 / pass 16 / fail 0`。日本語モードの追加検査 2 件も終了コード 0 で、次を確認した。
 
 ```text
 PASS Notion DB: Users, Save, Username, Spaces, Settings, Sign in preserved; hub and record byte-identical after JA/EN/JA toggles
@@ -77,3 +80,7 @@ PASS production Notion ZIP: replay detected existing destination and retained or
 ## GitHub Actions
 
 [日本語版 3 環境のビルドと成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319)。日本語ビルドは Linux x86_64、Linux arm64、macOS arm64 の各ネイティブ環境で実行する。フォーク側で上流 `CI` を設定から手動で無効化した。残り 4 個の上流 YAML はワークフローとして当該フォークでは登録されていなかった。上流の YAML 自体は編集していない。
+
+- [Linux x86_64 成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319/artifacts/16949945860): 成功。単体配信と、日本語・英語の release ブラウザテストを含む。
+- [Linux arm64 成果物](https://github.com/Keitinn/silverbullet/actions/runs/49686580319/artifacts/16949030984): 成功。単体配信の検証を含む。
+- macOS arm64: 記録時点ではランナー待ち。最新状況は上の実行ページを参照。
